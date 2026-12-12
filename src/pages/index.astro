@@ -108,7 +108,7 @@ const jsonLd = {
       {
         projects.map(({ name, href, repo, description }) => (
           <li>
-            <Link {href}>
+            <Link {href} class="whitespace-nowrap">
               <strong>{name}</strong>
             </Link>
             , {description} (
