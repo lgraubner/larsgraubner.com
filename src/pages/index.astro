@@ -93,14 +93,13 @@ const jsonLd = {
 
     <p class="mt-10 text-lg leading-[1.65] font-[350] sm:text-xl">
       At <Link href="https://www.shinefour.de/">Shinefour</Link>, I help clients
-      turn requirements into technical decisions and deliver software from
+      translate requirements into technical decisions and deliver software from
       frontend to infrastructure. Coding agents handle a growing share of the
       implementation, while architecture, reviews, and quality stay with me.
     </p>
 
     <p class="mt-[1.65em] text-lg leading-[1.65] font-[350] sm:text-xl">
-      Outside client work, I build and maintain open-source tools and small
-      apps:
+      Outside client work, I have built the following projects:
     </p>
 
     <ul
@@ -111,12 +110,16 @@ const jsonLd = {
           <li>
             <Link {href} class="whitespace-nowrap">
               <strong>{name}</strong>
+            </Link>{" "}
+            (
+            <Link
+              href={repo}
+              variant="subtle"
+              aria-label={`Source code of ${name}`}
+            >
+              source
             </Link>
-            , {description} (
-            <Link href={repo} aria-label={`GitHub repository of ${name}`}>
-              GitHub
-            </Link>
-            )
+            ), {description}
           </li>
         ))
       }
