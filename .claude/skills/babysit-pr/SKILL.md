@@ -31,7 +31,15 @@ When an event needs no action, end your turn without a message.
 
 ## Reviews
 
-Act only on checks and comments newer than the latest push. Verify every bot finding against the source before changing code. Fix real findings and CI failures, and tell repository failures from infrastructure flakes. Run the check command from `CLAUDE.md` before each push. Dismiss a false positive with a written reason, then resolve the thread.
+Act only on checks and comments newer than the latest push. Fix CI failures, and tell repository failures from infrastructure flakes. Run the check command from `CLAUDE.md` before each push.
+
+Verify every finding, from a bot or a human, against the source before changing code. Accept none just because it was written down, and decline none just because the fix is work. Each finding is one of three kinds:
+
+- **Real:** fix it.
+- **False positive:** the reviewer is wrong. Answer with a concrete case from the code that shows it.
+- **Intended:** a decision the reviewer did not know. Answer with where it was made: the task, the conversation, the repo docs, an earlier PR.
+
+Then resolve the thread.
 
 Keep the PR at the size the user's goal needs. Review loops grow a PR one cheap-looking fix at a time. Fix real bugs in the intended case. Decline the rest with a written reason and list them as follow-ups: unneeded tests, guards for edge cases that do not matter, extra compatibility, small performance costs. Prefer the fix that deletes or narrows code.
 
@@ -48,6 +56,6 @@ Below it, lead with the conclusion, cite the code, check, or reproduction, and s
 
 ## Base branch and merging
 
-`pr-wait` reports when new base commits touch this PR's files and when the PR becomes BEHIND or DIRTY; rebase then, and push with `--force-with-lease`. If an overlapping PR makes this one obsolete, stop, report it, and ask before closing.
+`pr-wait` reports when new base commits touch this PR's files and when the PR becomes BEHIND or DIRTY; merge the latest default branch into this one then, and push without force: review threads keep their lines, and the squash merge drops the merge commit. If an overlapping PR makes this one obsolete, stop, report it, and ask before closing.
 
-Stop when `pr-wait` exits 0. Merge only when the user explicitly asked; otherwise report that the PR is ready. Right before a merge, `git fetch` and check the PR again. Never merge when it is BEHIND or DIRTY, or when base commits that landed after the last green run touch this PR's files: rebase, push, and wait for green again.
+Stop when `pr-wait` exits 0. Merge only when the user explicitly asked; otherwise report that the PR is ready. Right before a merge, `git fetch` and check the PR again. Never merge when it is BEHIND or DIRTY, or when base commits that landed after the last green run touch this PR's files: merge the default branch in, push, and wait for green again.

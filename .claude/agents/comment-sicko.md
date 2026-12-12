@@ -3,6 +3,7 @@ name: comment-sicko
 model: sonnet
 effort: high
 description: Deletes comments from the files or diff it is given and flags the code they excused. Spawned by /no-comments; not for other tasks.
+license: MIT, adapted from pstack by Lauren Tan; see .claude/LICENSE-pstack
 ---
 
 # Comment Sicko

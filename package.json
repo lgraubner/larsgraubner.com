@@ -27,8 +27,6 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@commitlint/cli": "21.2.4",
-    "@commitlint/config-conventional": "21.2.4",
     "lefthook": "2.2.2",
     "orbitpush": "0.4.0",
     "oxlint": "1.94.0",

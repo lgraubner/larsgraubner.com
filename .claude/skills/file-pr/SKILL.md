@@ -1,18 +1,20 @@
 ---
 name: file-pr
-description: File a concise pull request. Use when the user asks to file, open, or create a PR.
-license: MIT, adapted from tstack by Theo Browne; see .claude/LICENSE-tstack
+description: File a concise pull request. Use when the user asks to open a PR.
 ---
 
 # File PR
 
-Check whether a PR for this branch already exists. Diff against the base branch and confirm the contents match the goal.
+1. Check whether a PR for this branch already exists; if one does, update it with `gh pr edit` below instead of creating one. Diff against the base branch: done when every commit and file belongs to the goal.
+2. Title: a squash merge makes it the commit, so match recently merged PR titles (`gh pr list --state merged --limit 20`) and the default branch's history, merge commits aside. Say why the change matters, not the mechanism:
+   - ❌ `perf(server): negotiate permessage-deflate on the websocket`
+   - ✅ `perf(server): cut websocket frame size by 70% with compression`
+3. Description, written to a body file in your scratchpad: open with the problem in the user's terms, then the fix in one or two sentences:
+   - ❌ Removed workspace carry-over from every new-thread entry point and deleted `buildContextualThreadOptions` and the sidebar's seed-context code.
+   - ✅ New threads ignored my "new worktree" default when started from an existing worktree. Now the configured defaults always apply.
 
-Title: a Conventional Commit, as `CLAUDE.md` sets. Say why the change matters, not the mechanism:
+   List each deliberate shortcut with its limit. End with a `## Verification` section: proof the change works, quicker to review than the diff, such as the command and its output for a CLI or the request and response for an API. Name every entry point you did not verify.
 
-- ❌ `perf(server): negotiate permessage-deflate on the websocket`
-- ✅ `perf(server): cut websocket frame size by 70% with compression`
-
-Description: open with the problem in the user's terms, then the fix in one or two sentences. No inventory of changed files and functions. Add the evidence "Done" in `CLAUDE.md` asks for (the command and its output, or a screenshot) and each deliberate shortcut with its limit.
-
-Check the title and description for secrets and private details. Open a real PR, not a draft, so CI and review bots run.
+4. For a visible change, take a screenshot of the running app for each viewport the change affects, such as phone and desktop. Save them next to the body file and reference each under Verification as `![<what it shows>](./<name>.png)`.
+5. Check the title, description, and screenshots for secrets and private details.
+6. Open a real PR, not a draft, so CI and review bots run: `gh pr create --title <title> --body-file <file> --attach ./<name>.png` for each screenshot. `gh` uploads them and rewrites the references. Done when `gh pr view --json body` shows no `./` image path left.

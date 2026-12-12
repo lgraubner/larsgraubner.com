@@ -106,6 +106,7 @@ In this repo:
 
 - `GLOSSARY.md` is the glossary. Use its terms in code, UI copy, and conversation. When a discussion settles a new or sharper term, update it in the same change.
 - Record a decision in `docs/adr/` only when it is hard to reverse, would surprise a reader without context, and came from a real trade-off.
+- Architecture docs describe current behavior. Update them in the same change when that behavior changes.
 - The Todo list in `README.md` is speculation, never current behavior or authorization to implement.
 - Keep credentials, secret values, production identifiers, and private URLs out of documentation.
 
@@ -123,15 +124,13 @@ A test is a claim about what the code does for its users. Assert what they can o
 
 Write a comment only for one of these; `/no-comments` removes the rest:
 
+- A legal or license header.
 - An outside rule the code works around: a dependency, platform, vendor, spec, or protocol we cannot reshape. The comment names the rule, even when the workaround is our own code.
 - An issue or RFC link that explains a constraint code cannot express.
-- `// prettier-ignore`.
+- `// prettier-ignore`, or a lint suppression whose rule is faulty, pedantic, or style-only.
+- A lint or type exception from `/correct`: it names its reason, an expiry date, and the approving human.
 
 Write them in short, full sentences. `.claude/rules/typescript.md` sets their punctuation in TypeScript and Astro frontmatter. This overrides the ponytail plugin's `ponytail:` comment markers. Record a deliberate shortcut's limit in the PR description, or enforce it with a type, lint, or test.
-
-## Commits
-
-Write every commit message as a Conventional Commit: `type(scope)!: subject`, with a lowercase subject. Pull request titles follow the same format. The `commit-msg` hook and CI on pull requests enforce it with commitlint; when commitlint rejects a message, rewrite the message and commit again.
 
 ## Done
 
