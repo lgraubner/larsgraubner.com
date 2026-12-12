@@ -7,6 +7,40 @@ import Layout from "@/layouts/Layout.astro";
 const title = "Lars Graubner - Senior Software Engineer";
 const description =
   "Lars Graubner is a Senior Software Engineer who turns complex business problems into reliable software.";
+const projects: {
+  name: string;
+  href: string;
+  repo: string;
+  description: string;
+}[] = [
+  {
+    name: "orbitpush",
+    href: "https://orbitpush.run/",
+    repo: "https://github.com/lgraubner/orbitpush",
+    description:
+      "a CLI that deploys static websites to bunny.net with one command",
+  },
+  {
+    name: "planning-poker",
+    href: "https://planning-poker.larsgraubner.de/",
+    repo: "https://github.com/lgraubner/planning-poker",
+    description: "a self-hostable planning poker app for agile teams",
+  },
+  {
+    name: "workout-timer",
+    href: "https://workout.larsgraubner.de/",
+    repo: "https://github.com/lgraubner/workout-timer",
+    description:
+      "an installable interval timer for bodyweight workouts, with no account and no server",
+  },
+  {
+    name: "svg-sprite-forge",
+    href: "https://www.npmjs.com/package/svg-sprite-forge",
+    repo: "https://github.com/lgraubner/svg-sprite-forge",
+    description:
+      "a CLI that generates SVG sprites and TypeScript definitions from icon sets",
+  },
+];
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
@@ -61,11 +95,32 @@ const jsonLd = {
       At <Link href="https://www.shinefour.de/">Shinefour</Link>, I help clients
       turn requirements into technical decisions and deliver software from
       frontend to infrastructure. Coding agents handle a growing share of the
-      implementation, while architecture, reviews, and quality stay with me. I
-      also build and maintain <Link href="https://orbitpush.run/"
-        >orbitpush</Link
-      >, an open-source CLI for deploying static websites.
+      implementation, while architecture, reviews, and quality stay with me.
     </p>
+
+    <p class="mt-[1.65em] text-lg leading-[1.65] font-[350] sm:text-xl">
+      Outside client work, I build and maintain open-source tools and small
+      apps:
+    </p>
+
+    <ul
+      class="mt-[0.8em] list-disc space-y-[0.4em] pl-[1.2em] text-lg leading-[1.65] font-[350] sm:text-xl"
+    >
+      {
+        projects.map(({ name, href, repo, description }) => (
+          <li>
+            <Link {href} class="whitespace-nowrap">
+              <strong>{name}</strong>
+            </Link>
+            , {description} (
+            <Link href={repo} aria-label={`GitHub repository of ${name}`}>
+              GitHub
+            </Link>
+            )
+          </li>
+        ))
+      }
+    </ul>
 
     <p class="mt-[1.65em] text-lg leading-[1.65] font-[350] sm:text-xl">
       You can also find me on <Link
