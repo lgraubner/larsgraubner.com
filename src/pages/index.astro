@@ -10,33 +10,28 @@ const description =
 const projects: {
   name: string;
   href: string;
-  repo: string;
   description: string;
 }[] = [
   {
     name: "orbitpush",
     href: "https://orbitpush.run/",
-    repo: "https://github.com/lgraubner/orbitpush",
     description:
       "a CLI that deploys static websites to bunny.net with one command",
   },
   {
     name: "planning-poker",
-    href: "https://planning-poker.larsgraubner.de/",
-    repo: "https://github.com/lgraubner/planning-poker",
+    href: "https://github.com/lgraubner/planning-poker",
     description: "a self-hostable planning poker app for agile teams",
   },
   {
     name: "workout-timer",
-    href: "https://workout.larsgraubner.de/",
-    repo: "https://github.com/lgraubner/workout-timer",
+    href: "https://github.com/lgraubner/workout-timer",
     description:
       "an installable interval timer for bodyweight workouts, with no account and no server",
   },
   {
     name: "svg-sprite-forge",
-    href: "https://www.npmjs.com/package/svg-sprite-forge",
-    repo: "https://github.com/lgraubner/svg-sprite-forge",
+    href: "https://github.com/lgraubner/svg-sprite-forge",
     description:
       "a CLI that generates SVG sprites and TypeScript definitions from icon sets",
   },
@@ -93,30 +88,25 @@ const jsonLd = {
 
     <p class="mt-10 text-lg leading-[1.65] font-[350] sm:text-xl">
       At <Link href="https://www.shinefour.de/">Shinefour</Link>, I help clients
-      turn requirements into technical decisions and deliver software from
+      translate requirements into technical decisions and deliver software from
       frontend to infrastructure. Coding agents handle a growing share of the
       implementation, while architecture, reviews, and quality stay with me.
     </p>
 
     <p class="mt-[1.65em] text-lg leading-[1.65] font-[350] sm:text-xl">
-      Outside client work, I build and maintain open-source tools and small
-      apps:
+      Outside client work, I have built the following projects:
     </p>
 
     <ul
       class="mt-[0.8em] list-disc space-y-[0.4em] pl-[1.2em] text-lg leading-[1.65] font-[350] sm:text-xl"
     >
       {
-        projects.map(({ name, href, repo, description }) => (
+        projects.map(({ name, href, description }) => (
           <li>
             <Link {href} class="whitespace-nowrap">
               <strong>{name}</strong>
             </Link>
-            , {description} (
-            <Link href={repo} aria-label={`GitHub repository of ${name}`}>
-              GitHub
-            </Link>
-            )
+            , {description}
           </li>
         ))
       }
