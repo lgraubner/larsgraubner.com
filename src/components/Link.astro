@@ -1,24 +1,15 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
-type Variant = "default" | "subtle";
+type Props = HTMLAttributes<"a">;
 
-type Props = HTMLAttributes<"a"> & { variant?: Variant };
-
-const { class: className, variant = "default", ...props } = Astro.props;
-
-const variantClasses = {
-  default:
-    "font-medium underline decoration-[#191b1d]/45 hover:decoration-[#191b1d]",
-  subtle: "no-underline decoration-[#191b1d] hover:underline",
-} satisfies Record<Variant, string>;
+const { class: className, ...props } = Astro.props;
 ---
 
 <a
   {...props}
   class:list={[
-    "decoration-[0.08em] underline-offset-[0.18em] focus-visible:rounded-[0.1rem] focus-visible:outline-[0.18rem] focus-visible:outline-offset-[0.22rem]",
-    variantClasses[variant],
+    "font-medium underline decoration-[#191b1d]/45 decoration-[0.08em] underline-offset-[0.18em] hover:decoration-[#191b1d] focus-visible:rounded-[0.1rem] focus-visible:outline-[0.18rem] focus-visible:outline-offset-[0.22rem]",
     className,
   ]}><slot /></a
 >
