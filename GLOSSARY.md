@@ -13,5 +13,5 @@ A post with `draft: true`. The dev server shows it; the build, the feed, and the
 _Avoid_: unpublished post
 
 **Project**:
-An open-source tool or app Lars builds outside client work, listed on the home page with a link to its site and its GitHub repository.
+An open-source tool or app Lars builds outside client work, listed on the home page with a link to its site or package page and to its GitHub repository.
 _Avoid_: side project, repo
